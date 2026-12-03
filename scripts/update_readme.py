@@ -117,6 +117,10 @@ COLLAB_INFO = {
     "MmiguelDev/parktap": ("ParkTap", "Estacionamiento inteligente con NFC: el celular marca el cajón ocupado en tiempo real. Hackathon Espacios Inteligentes UTCH", "TypeScript, NFC, Android"),
 }
 
+COLLAB_FALLBACK = {
+    "Pholis07/iMoney": {"homepage": "https://imoney-demo.vercel.app", "commits": 7},
+}
+
 
 def collab_repos():
     """Repos de otros donde tengo al menos un commit."""
@@ -128,7 +132,24 @@ def collab_repos():
         if commits:
             r["_my_commits"] = len(commits)
             out.append(r)
+    # Repos que el token no puede leer (privados de otros): se muestran con datos fijos.
+    seen = {r["full_name"] for r in out}
+    for full, fb in COLLAB_FALLBACK.items():
+        if full not in seen:
+            out.append({"full_name": full, "name": full.split("/")[1], "private": True,
+                        "homepage": fb["homepage"], "_my_commits": fb["commits"],
+                        "description": None, "language": None, "_static": True})
     return sorted(out, key=lambda r: -r["_my_commits"])
+
+
+def safe(s):
+    """Texto de repos ajenos: sin saltos de línea ni sintaxis markdown/HTML."""
+    s = re.sub(r"\s+", " ", str(s or "—")).strip()[:160]
+    return re.sub(r"([\\`*_\[\]()<>!|#])", r"\\\1", s)
+
+
+def safe_url(u):
+    return u if isinstance(u, str) and re.fullmatch(r"https://[\w.-]+(/[\w./~%-]*)?", u) else None
 
 
 def badge(name):
@@ -165,9 +186,10 @@ def main():
             lang_bytes[lang] += b
         tech |= detect_tech(r)
 
-    collabs = collab_repos() if os.environ.get("PROFILE_TOKEN") else []
+    collabs = collab_repos()
     for r in collabs:
-        tech |= detect_tech(r)
+        if not r.get("_static"):
+            tech |= detect_tech(r)
 
     total = sum(lang_bytes.values()) or 1
     rows = ["| Lenguaje | Uso | % |", "|---|---|---:|"]
@@ -183,19 +205,21 @@ def main():
 
     recent = ["| Proyecto | Descripción | Lenguaje |", "|---|---|---|"]
     for r in [r for r in repos if not r["private"]][:6]:
-        desc = (r["description"] or "—").replace("|", "/")
+        desc = safe(r["description"])
         recent.append(f"| [{r['name']}]({r['html_url']}) | {desc} | {r['language'] or '—'} |")
 
     collab = ["| Proyecto | Qué hace | Tecnologías | Mis commits |", "|---|---|---|---:|"]
     for r in collabs:
         name, desc, techs = COLLAB_INFO.get(r["full_name"], (r["name"], r["description"] or "—", r["language"] or "—"))
+        name, desc, techs = safe(name), safe(desc), safe(techs)
+        home = safe_url(r.get("homepage"))
         if not r["private"]:
-            link = f"[{name}]({r['html_url']})"
-        elif r.get("homepage"):
-            link = f"[{name}]({r['homepage']}) (demo)"
+            link = f"[{name}](https://github.com/{r['full_name']})"
+        elif home:
+            link = f"[{name}]({home}) (demo)"
         else:
             link = name
-        collab.append(f"| {link} | {desc.replace('|', '/')} | {techs} | {r['_my_commits']} |")
+        collab.append(f"| {link} | {desc} | {techs} | {int(r['_my_commits'])} |")
 
     with open(README, encoding="utf-8") as f:
         text = f.read()
