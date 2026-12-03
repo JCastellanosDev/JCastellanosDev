@@ -30,7 +30,7 @@
 
 | Evento | Proyecto | Qué construimos |
 |---|---|---|
-| Concurso Emprendedor "Juntos por tu Futuro" 2026 | iMoney | Administrador de finanzas personales con lectura de tickets e IA |
+| Hackathon UTCH (48 h) y Concurso Emprendedor "Juntos por tu Futuro" 2026 | iMoney | Administrador de finanzas personales con lectura de tickets e IA |
 | Hackathon Espacios Inteligentes · UTCH | ParkTap | Estacionamiento inteligente: tap NFC en el cajón y mapa en vivo de lugares libres |
 | Global Game Jam 2026 | Juego en Godot | Videojuego hecho en equipo en un fin de semana |
 
