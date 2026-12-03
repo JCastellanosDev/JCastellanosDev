@@ -26,6 +26,15 @@
 | [Sistema de Reservas de Canchas](https://github.com/JCastellanosDev/SistemaReservasCanchas) | Gestiona reservas sin choques de horario con persistencia en archivos | Java, POO |
 | [RPG-Java](https://github.com/JCastellanosDev/RPG-Java) | Base de un RPG de peleas por consola (en desarrollo) | Java, POO |
 
+## Hackathones y concursos
+
+| Evento | Proyecto | Qué construimos |
+|---|---|---|
+| Concurso Emprendedor "Juntos por tu Futuro" 2026 | iMoney | Administrador de finanzas personales con lectura de tickets e IA |
+| Hackathon Espacios Inteligentes · UTCH | ParkTap | Estacionamiento inteligente: tap NFC en el cajón y mapa en vivo de lugares libres |
+| Hackathon UTCH (48 h) | Centavo | Coach financiero con IA: registro de gastos, lectura de tickets y consejos de ahorro (React, Vite, Firebase, Claude API) |
+| Global Game Jam 2026 | Juego en Godot | Videojuego hecho en equipo en un fin de semana |
+
 ## Colaboraciones
 
 Proyectos en equipo en los que participo.
