@@ -12,7 +12,7 @@ import urllib.request
 from collections import Counter
 
 USER = os.environ.get("GH_USER", "JCastellanosDev")
-TOKEN = os.environ.get("GITHUB_TOKEN", "")
+TOKEN = os.environ.get("PROFILE_TOKEN") or os.environ.get("GITHUB_TOKEN", "")
 README = "README.md"
 SKIP = {USER, "skills-introduction-to-github", "prueba"}
 
@@ -38,7 +38,7 @@ BADGES = {
     "C#": ("512BD4", "dotnet"), "Kotlin": ("7F52FF", "kotlin"), "Dart": ("0175C2", "dart"),
     "Go": ("00ADD8", "go"), "Rust": ("000000", "rust"),
     "GDScript": ("478CBF", "godotengine"), "Godot": ("478CBF", "godotengine"),
-    "React": ("20232A", "react"), "Next.js": ("000000", "nextdotjs"),
+    "React": ("20232A", "react"), "React Native": ("20232A", "react"), "Expo": ("000020", "expo"), "Next.js": ("000000", "nextdotjs"),
     "Vue": ("4FC08D", "vuedotjs"), "Node.js": ("339933", "nodedotjs"),
     "Express": ("000000", "express"), "Tailwind CSS": ("06B6D4", "tailwindcss"),
     "Vite": ("646CFF", "vite"), "Flutter": ("02569B", "flutter"),
@@ -61,7 +61,7 @@ PY_LIBS = {"pandas": "pandas", "numpy": "NumPy", "flask": "Flask", "django": "Dj
            "fastapi": "FastAPI", "google.generativeai": "Gemini API", "google-generativeai": "Gemini API",
            "google-genai": "Gemini API", "from google import genai": "Gemini API",
            "openai": "OpenAI", "supabase": "Supabase"}
-JS_LIBS = {"react": "React", "next": "Next.js", "vue": "Vue", "express": "Express",
+JS_LIBS = {"react-native": "React Native", "expo": "Expo", "react": "React", "next": "Next.js", "vue": "Vue", "express": "Express",
            "tailwindcss": "Tailwind CSS", "vite": "Vite", "@supabase/supabase-js": "Supabase",
            "firebase": "Firebase", "typescript": "TypeScript"}
 
@@ -93,7 +93,7 @@ def detect_tech(repo):
     text = ""
     for p in paths:
         base = p.rsplit("/", 1)[-1].lower()
-        if base in ("requirements.txt", "pyproject.toml", "package.json", "pom.xml") and p.count("/") <= 1:
+        if base in ("requirements.txt", "pyproject.toml", "package.json", "pom.xml") and p.count("/") <= 2 and "node_modules" not in p:
             text += raw(name, branch, p)
     for p in [p for p in paths if p.endswith((".py", ".java", ".php"))][:15]:
         text += raw(name, branch, p)
@@ -127,8 +127,14 @@ def replace(text, key, body):
 
 
 def main():
-    repos = [r for r in (api(f"/users/{USER}/repos?per_page=100&type=owner&sort=pushed") or [])
-             if not r["fork"] and not r["archived"] and r["name"] not in SKIP]
+    # Con PROFILE_TOKEN (PAT) se incluyen también los repos privados.
+    if os.environ.get("PROFILE_TOKEN"):
+        src = api("/user/repos?per_page=100&affiliation=owner&visibility=all&sort=pushed")
+    else:
+        src = api(f"/users/{USER}/repos?per_page=100&type=owner&sort=pushed")
+    repos = [r for r in (src or [])
+             if not r["fork"] and not r["archived"] and r["name"] not in SKIP
+             and r["owner"]["login"] == USER]
     if not repos:
         raise SystemExit("No se pudieron leer los repos; README sin cambios.")
 
@@ -151,7 +157,7 @@ def main():
     tech_badges = " ".join(badge(t) for t in sorted(tech) if t not in langs)
 
     recent = ["| Proyecto | Descripción | Lenguaje |", "|---|---|---|"]
-    for r in repos[:6]:
+    for r in [r for r in repos if not r["private"]][:6]:
         desc = (r["description"] or "—").replace("|", "/")
         recent.append(f"| [{r['name']}]({r['html_url']}) | {desc} | {r['language'] or '—'} |")
 

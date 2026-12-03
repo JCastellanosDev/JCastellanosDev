@@ -22,6 +22,7 @@ jobs:
       - run: python scripts/update_readme.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
       - name: Commit si hubo cambios
         run: |
           git config user.name "github-actions[bot]"
