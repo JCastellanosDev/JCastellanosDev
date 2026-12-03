@@ -1,0 +1,168 @@
+"""Regenera las secciones automáticas del README del perfil.
+
+Lee los repos públicos (no forks) del usuario y detecta lenguajes y
+tecnologías a partir de los archivos de cada repo. Solo reescribe el
+texto entre los marcadores <!-- AUTO:XXX:START --> y <!-- AUTO:XXX:END -->.
+"""
+import base64
+import json
+import os
+import re
+import urllib.request
+from collections import Counter
+
+USER = os.environ.get("GH_USER", "JCastellanosDev")
+TOKEN = os.environ.get("GITHUB_TOKEN", "")
+README = "README.md"
+SKIP = {USER, "skills-introduction-to-github", "prueba"}
+
+
+def api(path):
+    req = urllib.request.Request(f"https://api.github.com{path}")
+    req.add_header("Accept", "application/vnd.github+json")
+    if TOKEN:
+        req.add_header("Authorization", f"Bearer {TOKEN}")
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.load(r)
+    except Exception:
+        return None
+
+
+# nombre -> (color, logo de simpleicons)
+BADGES = {
+    "Java": ("ED8B00", "openjdk"), "Python": ("3776AB", "python"),
+    "JavaScript": ("F7DF1E", "javascript"), "TypeScript": ("3178C6", "typescript"),
+    "HTML5": ("E34F26", "html5"), "CSS3": ("1572B6", "css3"),
+    "PHP": ("777BB4", "php"), "C": ("A8B9CC", "c"), "C++": ("00599C", "cplusplus"),
+    "C#": ("512BD4", "dotnet"), "Kotlin": ("7F52FF", "kotlin"), "Dart": ("0175C2", "dart"),
+    "Go": ("00ADD8", "go"), "Rust": ("000000", "rust"),
+    "GDScript": ("478CBF", "godotengine"), "Godot": ("478CBF", "godotengine"),
+    "React": ("20232A", "react"), "Next.js": ("000000", "nextdotjs"),
+    "Vue": ("4FC08D", "vuedotjs"), "Node.js": ("339933", "nodedotjs"),
+    "Express": ("000000", "express"), "Tailwind CSS": ("06B6D4", "tailwindcss"),
+    "Vite": ("646CFF", "vite"), "Flutter": ("02569B", "flutter"),
+    "JavaFX": ("ED8B00", "openjdk"), "Maven": ("C71A36", "apachemaven"),
+    "Gradle": ("02303A", "gradle"), "Spring": ("6DB33F", "spring"),
+    "Laravel": ("FF2D20", "laravel"), "Flask": ("000000", "flask"),
+    "Django": ("092E20", "django"), "FastAPI": ("009688", "fastapi"),
+    "pandas": ("150458", "pandas"), "NumPy": ("013243", "numpy"),
+    "SQLite": ("003B57", "sqlite"), "MySQL": ("4479A1", "mysql"),
+    "PostgreSQL": ("4169E1", "postgresql"), "MongoDB": ("47A248", "mongodb"),
+    "Supabase": ("3FCF8E", "supabase"), "Firebase": ("FFCA28", "firebase"),
+    "Docker": ("2496ED", "docker"), "Gemini API": ("8E75B2", "googlegemini"),
+    "OpenAI": ("412991", "openai"), "Git": ("F05032", "git"),
+    "GitHub Actions": ("2088FF", "githubactions"), "Vercel": ("000000", "vercel"),
+}
+
+LANG_MAP = {"HTML": "HTML5", "CSS": "CSS3", "GDShader": "Godot"}
+
+PY_LIBS = {"pandas": "pandas", "numpy": "NumPy", "flask": "Flask", "django": "Django",
+           "fastapi": "FastAPI", "google.generativeai": "Gemini API", "google-generativeai": "Gemini API",
+           "google-genai": "Gemini API", "from google import genai": "Gemini API",
+           "openai": "OpenAI", "supabase": "Supabase"}
+JS_LIBS = {"react": "React", "next": "Next.js", "vue": "Vue", "express": "Express",
+           "tailwindcss": "Tailwind CSS", "vite": "Vite", "@supabase/supabase-js": "Supabase",
+           "firebase": "Firebase", "typescript": "TypeScript"}
+
+
+def raw(repo, branch, path):
+    data = api(f"/repos/{USER}/{repo}/contents/{path}?ref={branch}")
+    if not data or "content" not in data:
+        return ""
+    return base64.b64decode(data["content"]).decode("utf-8", "ignore").lower()
+
+
+def detect_tech(repo):
+    name, branch = repo["name"], repo["default_branch"]
+    tree = api(f"/repos/{USER}/{name}/git/trees/{branch}?recursive=1") or {}
+    paths = [t["path"] for t in tree.get("tree", [])]
+    files = {p.rsplit("/", 1)[-1].lower() for p in paths}
+    found = set()
+    if "pom.xml" in files: found.add("Maven")
+    if "build.gradle" in files or "build.gradle.kts" in files: found.add("Gradle")
+    if "project.godot" in files: found.add("Godot")
+    if "pubspec.yaml" in files: found.add("Flutter")
+    if "dockerfile" in files or "docker-compose.yml" in files: found.add("Docker")
+    if "composer.json" in files and "artisan" in files: found.add("Laravel")
+    if "vercel.json" in files: found.add("Vercel")
+    if any(p.startswith(".github/workflows/") for p in paths): found.add("GitHub Actions")
+    if any(p.endswith((".db", ".sqlite", ".sqlite3")) for p in paths): found.add("SQLite")
+    if any(p.endswith(".fxml") for p in paths): found.add("JavaFX")
+
+    text = ""
+    for p in paths:
+        base = p.rsplit("/", 1)[-1].lower()
+        if base in ("requirements.txt", "pyproject.toml", "package.json", "pom.xml") and p.count("/") <= 1:
+            text += raw(name, branch, p)
+    for p in [p for p in paths if p.endswith((".py", ".java", ".php"))][:15]:
+        text += raw(name, branch, p)
+    for lib, tech in PY_LIBS.items():
+        if re.search(rf"(^|[^\w.]){re.escape(lib)}\b", text): found.add(tech)
+    if "import sqlite3" in text or "jdbc:sqlite" in text: found.add("SQLite")
+    if "jdbc:mysql" in text or "mysqli" in text or "pymysql" in text: found.add("MySQL")
+    if "psycopg" in text or "jdbc:postgresql" in text: found.add("PostgreSQL")
+    if "import javafx" in text: found.add("JavaFX")
+    if "spring-boot" in text: found.add("Spring")
+    for lib, tech in JS_LIBS.items():
+        if f'"{lib}"' in text: found.add(tech)
+    if '"dependencies"' in text: found.add("Node.js")
+    return found
+
+
+def badge(name):
+    color, logo = BADGES.get(name, ("555555", ""))
+    label = name.replace("-", "--").replace(" ", "%20").replace("#", "%23").replace("+", "%2B")
+    return f"![{name}](https://img.shields.io/badge/{label}-{color}?style=for-the-badge&logo={logo}&logoColor=white)"
+
+
+def bar(pct, width=20):
+    n = round(pct / 100 * width)
+    return "█" * n + "░" * (width - n)
+
+
+def replace(text, key, body):
+    pat = re.compile(rf"(<!-- AUTO:{key}:START -->).*?(<!-- AUTO:{key}:END -->)", re.S)
+    return pat.sub(lambda m: f"{m.group(1)}\n{body}\n{m.group(2)}", text)
+
+
+def main():
+    repos = [r for r in (api(f"/users/{USER}/repos?per_page=100&type=owner&sort=pushed") or [])
+             if not r["fork"] and not r["archived"] and r["name"] not in SKIP]
+    if not repos:
+        raise SystemExit("No se pudieron leer los repos; README sin cambios.")
+
+    lang_bytes, tech = Counter(), {"Git"}
+    for r in repos:
+        for lang, b in (api(f"/repos/{USER}/{r['name']}/languages") or {}).items():
+            lang_bytes[lang] += b
+        tech |= detect_tech(r)
+
+    total = sum(lang_bytes.values()) or 1
+    rows = ["| Lenguaje | Uso | % |", "|---|---|---:|"]
+    for lang, b in lang_bytes.most_common(8):
+        pct = b * 100 / total
+        if pct < 0.5:
+            continue
+        rows.append(f"| {lang} | `{bar(pct)}` | {pct:.1f}% |")
+
+    langs = list(dict.fromkeys(LANG_MAP.get(l, l) for l, _ in lang_bytes.most_common()))
+    langs_badges = " ".join(badge(l) for l in langs if l in BADGES)
+    tech_badges = " ".join(badge(t) for t in sorted(tech) if t not in langs)
+
+    recent = ["| Proyecto | Descripción | Lenguaje |", "|---|---|---|"]
+    for r in repos[:6]:
+        desc = (r["description"] or "—").replace("|", "/")
+        recent.append(f"| [{r['name']}]({r['html_url']}) | {desc} | {r['language'] or '—'} |")
+
+    with open(README, encoding="utf-8") as f:
+        text = f.read()
+    text = replace(text, "LANGS", "\n".join(rows))
+    text = replace(text, "STACK", f"**Lenguajes**\n\n{langs_badges}\n\n**Frameworks, librerías y herramientas**\n\n{tech_badges}")
+    text = replace(text, "RECENT", "\n".join(recent))
+    with open(README, "w", encoding="utf-8") as f:
+        f.write(text)
+
+
+if __name__ == "__main__":
+    main()
