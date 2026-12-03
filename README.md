@@ -15,7 +15,7 @@
 
 - Construyo sistemas funcionales con foco en **arquitectura de software**, **POO** y buenas prácticas.
 - Me interesan las herramientas con IA, la automatización y los proyectos que resuelven problemas reales de negocios.
-- Objetivo: convertirme en **desarrollador fullstack** y competir en hackatones.
+- Objetivo: convertirme en **desarrollador fullstack** y competir en hackatons.
 
 ## Proyectos destacados
 
