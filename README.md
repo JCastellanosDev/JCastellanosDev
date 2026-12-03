@@ -72,10 +72,10 @@ Proyectos en equipo en los que participo.
 |---|---|---|
 | [arboles-diccionarios-y-conjuntos](https://github.com/JCastellanosDev/arboles-diccionarios-y-conjuntos) | — | Java |
 | [FreshCuttz](https://github.com/JCastellanosDev/FreshCuttz) | — | PHP |
-| [Agente_Angelito](https://github.com/JCastellanosDev/Agente_Angelito) | — | Python |
 | [Gestor-contactos-vcf](https://github.com/JCastellanosDev/Gestor-contactos-vcf) | — | Python |
 | [SistemaReservasCanchas](https://github.com/JCastellanosDev/SistemaReservasCanchas) | Sistema de gestión de reservas de canchas deportivas en Java con POO | Java |
 | [RPG-Java](https://github.com/JCastellanosDev/RPG-Java) | — | Java |
+| [Topicos](https://github.com/JCastellanosDev/Topicos) | — | CSS |
 <!-- AUTO:RECENT:END -->
 
 ## Estadísticas
