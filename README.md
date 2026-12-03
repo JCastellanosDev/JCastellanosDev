@@ -22,6 +22,7 @@
 | Proyecto | Qué hace | Tecnologías |
 |---|---|---|
 | [Chubakas Burgers](https://chubakasburgers.com) | Sitio web en producción para una hamburguesería de Chihuahua: menú con precios y llamada directa para pedir | HTML, CSS, JavaScript |
+| [FreshCuttz](https://freshcuttz.infinityfreeapp.com) · [código](https://github.com/JCastellanosDev/FreshCuttz) | Sitio web con catálogo de productos, personal, contacto y panel de administración | PHP, MySQL |
 | [Gestor de Contactos VCF](https://github.com/JCastellanosDev/Gestor-contactos-vcf) | Extrae números sin nombre de historiales de llamadas y genera contactos VCF; **en uso real en un negocio** | Python, pandas |
 | [Sistema de Reservas de Canchas](https://github.com/JCastellanosDev/SistemaReservasCanchas) | Gestiona reservas sin choques de horario con persistencia en archivos | Java, POO |
 | [RPG-Java](https://github.com/JCastellanosDev/RPG-Java) | Base de un RPG de peleas por consola (en desarrollo) | Java, POO |
