@@ -15,6 +15,8 @@ USER = os.environ.get("GH_USER", "JCastellanosDev")
 TOKEN = os.environ.get("PROFILE_TOKEN") or os.environ.get("GITHUB_TOKEN", "")
 README = "README.md"
 SKIP = {USER, "skills-introduction-to-github", "prueba"}
+# Cuentan para el Stack, pero no se listan en "Actividad reciente".
+HIDE_RECENT = {"Agente_Angelito"}
 
 
 def api(path):
@@ -204,7 +206,7 @@ def main():
     tech_badges = " ".join(badge(t) for t in sorted(tech) if t not in langs)
 
     recent = ["| Proyecto | Descripción | Lenguaje |", "|---|---|---|"]
-    for r in [r for r in repos if not r["private"]][:6]:
+    for r in [r for r in repos if not r["private"] and r["name"] not in HIDE_RECENT][:6]:
         desc = safe(r["description"])
         recent.append(f"| [{r['name']}]({r['html_url']}) | {desc} | {r['language'] or '—'} |")
 
