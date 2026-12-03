@@ -67,15 +67,15 @@ JS_LIBS = {"react-native": "React Native", "expo": "Expo", "react": "React", "ne
 
 
 def raw(repo, branch, path):
-    data = api(f"/repos/{USER}/{repo}/contents/{path}?ref={branch}")
+    data = api(f"/repos/{repo}/contents/{path}?ref={branch}")
     if not data or "content" not in data:
         return ""
     return base64.b64decode(data["content"]).decode("utf-8", "ignore").lower()
 
 
 def detect_tech(repo):
-    name, branch = repo["name"], repo["default_branch"]
-    tree = api(f"/repos/{USER}/{name}/git/trees/{branch}?recursive=1") or {}
+    name, branch = repo["full_name"], repo["default_branch"]
+    tree = api(f"/repos/{name}/git/trees/{branch}?recursive=1") or {}
     paths = [t["path"] for t in tree.get("tree", [])]
     files = {p.rsplit("/", 1)[-1].lower() for p in paths}
     found = set()
@@ -108,6 +108,27 @@ def detect_tech(repo):
         if f'"{lib}"' in text: found.add(tech)
     if '"dependencies"' in text: found.add("Node.js")
     return found
+
+
+# Descripciones propias para colaboraciones (repo -> (nombre, descripción, tecnologías))
+COLLAB_INFO = {
+    "Pholis07/iMoney": ("iMoney", "Administrador de finanzas personales con lectura de tickets e IA. Proyecto Integrador UTCH y Concurso Emprendedor 2026", "React Native, Expo, Node.js, Express, Firestore, Gemini"),
+    "MmiguelDev/safeCuu": ("SafeCUU", "App móvil de seguridad para Chihuahua con mapa y ubicación", "React Native, Expo, TypeScript"),
+    "MmiguelDev/parktap": ("ParkTap", "Estacionamiento inteligente con NFC: el celular marca el cajón ocupado en tiempo real. Hackathon Espacios Inteligentes UTCH", "TypeScript, NFC, Android"),
+}
+
+
+def collab_repos():
+    """Repos de otros donde tengo al menos un commit."""
+    out = []
+    for r in api("/user/repos?per_page=100&affiliation=collaborator,organization_member") or []:
+        if r["owner"]["login"] == USER or r["fork"]:
+            continue
+        commits = api(f"/repos/{r['full_name']}/commits?author={USER}&per_page=100") or []
+        if commits:
+            r["_my_commits"] = len(commits)
+            out.append(r)
+    return sorted(out, key=lambda r: -r["_my_commits"])
 
 
 def badge(name):
@@ -144,6 +165,10 @@ def main():
             lang_bytes[lang] += b
         tech |= detect_tech(r)
 
+    collabs = collab_repos() if os.environ.get("PROFILE_TOKEN") else []
+    for r in collabs:
+        tech |= detect_tech(r)
+
     total = sum(lang_bytes.values()) or 1
     rows = ["| Lenguaje | Uso | % |", "|---|---|---:|"]
     for lang, b in lang_bytes.most_common(8):
@@ -161,11 +186,24 @@ def main():
         desc = (r["description"] or "—").replace("|", "/")
         recent.append(f"| [{r['name']}]({r['html_url']}) | {desc} | {r['language'] or '—'} |")
 
+    collab = ["| Proyecto | Qué hace | Tecnologías | Mis commits |", "|---|---|---|---:|"]
+    for r in collabs:
+        name, desc, techs = COLLAB_INFO.get(r["full_name"], (r["name"], r["description"] or "—", r["language"] or "—"))
+        if not r["private"]:
+            link = f"[{name}]({r['html_url']})"
+        elif r.get("homepage"):
+            link = f"[{name}]({r['homepage']}) (demo)"
+        else:
+            link = name
+        collab.append(f"| {link} | {desc.replace('|', '/')} | {techs} | {r['_my_commits']} |")
+
     with open(README, encoding="utf-8") as f:
         text = f.read()
     text = replace(text, "LANGS", "\n".join(rows))
     text = replace(text, "STACK", f"**Lenguajes**\n\n{langs_badges}\n\n**Frameworks, librerías y herramientas**\n\n{tech_badges}")
     text = replace(text, "RECENT", "\n".join(recent))
+    if collabs:
+        text = replace(text, "COLLAB", "\n".join(collab))
     with open(README, "w", encoding="utf-8") as f:
         f.write(text)
 

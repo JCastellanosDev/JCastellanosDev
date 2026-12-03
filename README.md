@@ -26,6 +26,18 @@
 | [Sistema de Reservas de Canchas](https://github.com/JCastellanosDev/SistemaReservasCanchas) | Gestiona reservas sin choques de horario con persistencia en archivos | Java, POO |
 | [RPG-Java](https://github.com/JCastellanosDev/RPG-Java) | Base de un RPG de peleas por consola (en desarrollo) | Java, POO |
 
+## Colaboraciones
+
+Proyectos en equipo en los que participo.
+
+<!-- AUTO:COLLAB:START -->
+| Proyecto | Qué hace | Tecnologías | Mis commits |
+|---|---|---|---:|
+| [iMoney](https://imoney-demo.vercel.app) (demo) | Administrador de finanzas personales con lectura de tickets e IA. Proyecto Integrador UTCH y Concurso Emprendedor 2026 | React Native, Expo, Node.js, Express, Firestore, Gemini | 7 |
+| [SafeCUU](https://github.com/MmiguelDev/safeCuu) | App móvil de seguridad para Chihuahua con mapa y ubicación | React Native, Expo, TypeScript | 4 |
+| [ParkTap](https://github.com/MmiguelDev/parktap) | Estacionamiento inteligente con NFC: el celular marca el cajón ocupado en tiempo real. Hackathon Espacios Inteligentes UTCH | TypeScript, NFC, Android | 1 |
+<!-- AUTO:COLLAB:END -->
+
 ## Stack
 
 <!-- AUTO:STACK:START -->
