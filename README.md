@@ -79,12 +79,12 @@ Proyectos en equipo en los que participo.
 <!-- AUTO:RECENT:START -->
 | Proyecto | Descripción | Lenguaje |
 |---|---|---|
-| [arboles-diccionarios-y-conjuntos](https://github.com/JCastellanosDev/arboles-diccionarios-y-conjuntos) | — | Java |
-| [FreshCuttz](https://github.com/JCastellanosDev/FreshCuttz) | — | PHP |
-| [Gestor-contactos-vcf](https://github.com/JCastellanosDev/Gestor-contactos-vcf) | — | Python |
-| [SistemaReservasCanchas](https://github.com/JCastellanosDev/SistemaReservasCanchas) | Sistema de gestión de reservas de canchas deportivas en Java con POO | Java |
-| [RPG-Java](https://github.com/JCastellanosDev/RPG-Java) | — | Java |
-| [Topicos](https://github.com/JCastellanosDev/Topicos) | — | CSS |
+| [arboles-diccionarios-y-conjuntos](https://github.com/JCastellanosDev/arboles-diccionarios-y-conjuntos) | Estructuras de datos implementadas desde cero en Java: árboles binarios, HashMap, conjuntos, pilas, colas y listas dobles | Java |
+| [FreshCuttz](https://github.com/JCastellanosDev/FreshCuttz) | Sitio web para barbería en PHP: catálogo de productos, personal, contacto y panel de administración | PHP |
+| [Gestor-contactos-vcf](https://github.com/JCastellanosDev/Gestor-contactos-vcf) | Herramientas en Python para gestionar contactos de clientes \(VCF\) y automatizar difusión por WhatsApp; en uso real en un negocio | Python |
+| [SistemaReservasCanchas](https://github.com/JCastellanosDev/SistemaReservasCanchas) | Sistema de reservas de canchas deportivas en Java: evita choques de horario y guarda los datos entre sesiones | Java |
+| [RPG-Java](https://github.com/JCastellanosDev/RPG-Java) | RPG de peleas por consola en Java para practicar POO: herencia, encapsulamiento y sobrecarga \(en desarrollo\) | Java |
+| [estructura_datos](https://github.com/JCastellanosDev/estructura_datos) | Ejercicios de estructuras de datos en Java: listas enlazadas \(simples, dobles, circulares\), arreglos genéricos y recursividad | Java |
 <!-- AUTO:RECENT:END -->
 
 ## Estadísticas
