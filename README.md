@@ -52,7 +52,7 @@ Proyectos en equipo en los que participo.
 <!-- AUTO:STACK:START -->
 **Lenguajes**
 
-![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white) ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white) ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white) ![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white) ![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white) ![Godot](https://img.shields.io/badge/Godot-478CBF?style=for-the-badge&logo=godotengine&logoColor=white) ![GDScript](https://img.shields.io/badge/GDScript-478CBF?style=for-the-badge&logo=godotengine&logoColor=white)
+![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white) ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white) ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white) ![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white) ![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white) ![Godot](https://img.shields.io/badge/Godot-478CBF?style=for-the-badge&logo=godotengine&logoColor=white) ![GDScript](https://img.shields.io/badge/GDScript-478CBF?style=for-the-badge&logo=godotengine&logoColor=white)
 
 **Frameworks, librerías y herramientas**
 
@@ -64,13 +64,13 @@ Proyectos en equipo en los que participo.
 <!-- AUTO:LANGS:START -->
 | Lenguaje | Uso | % |
 |---|---|---:|
-| Java | `██████░░░░░░░░░░░░░░` | 31.1% |
-| Python | `█████░░░░░░░░░░░░░░░` | 24.5% |
-| HTML | `████░░░░░░░░░░░░░░░░` | 22.0% |
-| JavaScript | `█░░░░░░░░░░░░░░░░░░░` | 6.9% |
-| CSS | `█░░░░░░░░░░░░░░░░░░░` | 5.5% |
-| TypeScript | `█░░░░░░░░░░░░░░░░░░░` | 5.0% |
-| PHP | `█░░░░░░░░░░░░░░░░░░░` | 2.9% |
+| Java | `██████░░░░░░░░░░░░░░` | 30.7% |
+| Python | `█████░░░░░░░░░░░░░░░` | 23.9% |
+| HTML | `████░░░░░░░░░░░░░░░░` | 21.5% |
+| JavaScript | `█░░░░░░░░░░░░░░░░░░░` | 6.8% |
+| TypeScript | `█░░░░░░░░░░░░░░░░░░░` | 6.4% |
+| CSS | `█░░░░░░░░░░░░░░░░░░░` | 6.0% |
+| PHP | `█░░░░░░░░░░░░░░░░░░░` | 2.8% |
 | Kotlin | `░░░░░░░░░░░░░░░░░░░░` | 1.6% |
 <!-- AUTO:LANGS:END -->
 
@@ -79,12 +79,12 @@ Proyectos en equipo en los que participo.
 <!-- AUTO:RECENT:START -->
 | Proyecto | Descripción | Lenguaje |
 |---|---|---|
+| [meloPOS](https://github.com/JCastellanosDev/meloPOS) | Punto de venta para restaurante en JavaFX: caja, pedidos, cocina, inventario, delivery y reportes con MySQL \(en desarrollo\) | Java |
 | [arboles-diccionarios-y-conjuntos](https://github.com/JCastellanosDev/arboles-diccionarios-y-conjuntos) | Estructuras de datos implementadas desde cero en Java: árboles binarios, HashMap, conjuntos, pilas, colas y listas dobles | Java |
 | [FreshCuttz](https://github.com/JCastellanosDev/FreshCuttz) | Sitio web para barbería en PHP: catálogo de productos, personal, contacto y panel de administración | PHP |
 | [Gestor-contactos-vcf](https://github.com/JCastellanosDev/Gestor-contactos-vcf) | Herramientas en Python para gestionar contactos de clientes \(VCF\) y automatizar difusión por WhatsApp; en uso real en un negocio | Python |
 | [SistemaReservasCanchas](https://github.com/JCastellanosDev/SistemaReservasCanchas) | Sistema de reservas de canchas deportivas en Java: evita choques de horario y guarda los datos entre sesiones | Java |
 | [RPG-Java](https://github.com/JCastellanosDev/RPG-Java) | RPG de peleas por consola en Java para practicar POO: herencia, encapsulamiento y sobrecarga \(en desarrollo\) | Java |
-| [estructura_datos](https://github.com/JCastellanosDev/estructura_datos) | Ejercicios de estructuras de datos en Java: listas enlazadas \(simples, dobles, circulares\), arreglos genéricos y recursividad | Java |
 <!-- AUTO:RECENT:END -->
 
 ## Estadísticas
